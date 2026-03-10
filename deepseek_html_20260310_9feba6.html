@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>💕 伴侣情感契合度测试 · 50题2分制</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9eef7 0%, #fce4ec 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 12px 40px;
+        }
+
+        .test-card {
+            max-width: 950px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 25px 50px -10px rgba(199, 121, 148, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            padding: 28px 22px 38px;
+            border: 1px solid rgba(255,220,240,0.6);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #9f4d6b;
+            text-align: center;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        h1 span {
+            background: #ffd9e6;
+            padding: 6px 20px;
+            border-radius: 100px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #a5516e;
+            border: 1px solid #ffb6d0;
+        }
+
+        .subhead {
+            text-align: center;
+            color: #b86b89;
+            font-size: 1.15rem;
+            margin-top: 0px;
+            margin-bottom: 30px;
+            padding: 0 10px;
+            font-weight: 400;
+            background: rgba(255,255,240,0.3);
+            border-radius: 50px;
+            line-height: 1.4;
+        }
+
+        .subhead strong {
+            background: #fff0f5;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            margin: 0 4px;
+        }
+
+        /* 题目列表容器 */
+        .questions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 20px 0 32px;
+            max-height: 580px;
+            overflow-y: auto;
+            padding-right: 6px;
+            border-radius: 24px;
+            background: rgba(255, 245, 250, 0.3);
+            padding: 8px 8px 8px 12px;
+            scrollbar-width: thin;
+            scrollbar-color: #f3a7c0 #ffe5f0;
+        }
+
+        .questions-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .questions-grid::-webkit-scrollbar-track {
+            background: #ffe5f0;
+            border-radius: 20px;
+        }
+
+        .questions-grid::-webkit-scrollbar-thumb {
+            background: #f3a7c0;
+            border-radius: 20px;
+            border: 2px solid #ffe5f0;
+        }
+
+        /* 单个题目卡片 */
+        .question-item {
+            background: white;
+            border-radius: 30px;
+            padding: 14px 18px 14px 22px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(190, 120, 140, 0.1);
+            border: 1px solid #ffe2f0;
+            transition: all 0.15s;
+            margin-bottom: 4px;
+        }
+
+        .question-item:hover {
+            border-color: #feb0d0;
+            background: #fffafd;
+            box-shadow: 0 8px 16px rgba(230, 130, 170, 0.15);
+        }
+
+        .question-left {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex: 3 1 300px;
+        }
+
+        .q-num {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #cf7fa0;
+            min-width: 38px;
+            text-align: right;
+            background: #ffe5f1;
+            padding: 4px 10px 4px 8px;
+            border-radius: 60px;
+            display: inline-block;
+            line-height: 1;
+            box-shadow: inset 0 -1px 0 #ffbfd5;
+        }
+
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #3d2a33;
+            line-height: 1.3;
+            word-break: break-word;
+            padding-right: 10px;
+        }
+
+        .options {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: flex-end;
+            flex: 1 1 200px;
+            padding-left: 10px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f7f0f5;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 550;
+            color: #4d2f3b;
+            border: 1px solid #ffdbea;
+            cursor: pointer;
+            transition: all 0.1s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            line-height: 1;
+        }
+
+        .options label:has(input:checked) {
+            background: #ffcfdf;
+            border-color: #e67a9f;
+            color: #9e3f60;
+            box-shadow: 0 4px 10px rgba(230, 120, 160, 0.3);
+            font-weight: 600;
+        }
+
+        .options input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #bc8ca5;
+            border-radius: 50%;
+            margin: 0;
+            background: white;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+
+        .options input[type="radio"]:checked {
+            border: 6px solid #c84e7c;
+            background: white;
+            box-shadow: 0 0 0 1px #ff99c2;
+        }
+
+        .options label:active {
+            transform: scale(0.97);
+        }
+
+        /* 按钮区域 */
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin: 25px 0 20px;
+        }
+
+        .btn {
+            border: none;
+            background: white;
+            padding: 16px 42px;
+            border-radius: 60px;
+            font-size: 1.35rem;
+            font-weight: 650;
+            color: #914262;
+            box-shadow: 0 12px 22px -8px rgba(200, 100, 140, 0.5);
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 1px solid #ffbed8;
+            flex: 0 1 auto;
+            min-width: 220px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: #ad5277;
+            color: white;
+            border: 1px solid #ffacc9;
+            box-shadow: 0 14px 24px -8px #b35d80;
+        }
+
+        .btn-primary:hover {
+            background: #b84878;
+            transform: translateY(-3px);
+            box-shadow: 0 22px 28px -8px #c05f89;
+        }
+
+        .btn-secondary:hover {
+            background: #ffeaf3;
+            transform: translateY(-2px);
+            border-color: #e889b2;
+        }
+
+        .result-area {
+            background: #fff0f8;
+            border-radius: 80px;
+            padding: 22px 28px;
+            margin-top: 18px;
+            text-align: center;
+            border: 1px solid #ffc1d5;
+            box-shadow: 0 6px 18px #ffdae9 inset, 0 8px 18px rgba(210, 120, 150, 0.2);
+        }
+
+        .score-box {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #ab4268;
+            line-height: 1.2;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .score-box small {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #b26384;
+        }
+
+        .verdict {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #772f4b;
+            margin-top: 8px;
+            background: #ffe2f0;
+            padding: 10px 24px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            color: #bc7f99;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffbed8, transparent);
+            margin: 12px 0 6px;
+        }
+
+        /* 移动端优化 */
+        @media (max-width: 600px) {
+            .test-card { padding: 18px 12px; }
+            h1 { font-size: 1.9rem; }
+            .question-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .question-left { width: 100%; }
+            .options { width: 100%; justify-content: space-around; padding-left: 0; }
+            .options label { flex: 1; justify-content: center; padding: 12px 5px; }
+            .btn { width: 100%; padding: 14px 20px; font-size: 1.2rem; }
+            .score-box { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="test-card">
+    <h1>
+        💌 恋爱契合度·50问
+        <span>每题2分</span>
+    </h1>
+    <div class="subhead">
+        <strong>完全同意得2分，不同意得0分</strong> · 总分100
+    </div>
+
+    <!-- 所有题目动态插入到这里 -->
+    <div id="questionsContainer" class="questions-grid"></div>
+
+    <!-- 操作按钮组 -->
+    <div class="action-bar">
+        <button class="btn btn-primary" id="submitTest">✨ 查看得分</button>
+        <button class="btn btn-secondary" id="resetTest">⟲ 重新选择</button>
+    </div>
+
+    <!-- 结果显示区 -->
+    <div id="resultArea" class="result-area" style="min-height: 120px;">
+        <div class="score-box">
+            <span id="scoreDisplay">—</span><small>分</small>
+        </div>
+        <div id="verdictDisplay" class="verdict">等待评测</div>
+    </div>
+    <div class="footer-note">
+        ❤️ 真诚回答更贴近内心 · 测试仅供情感参考
+    </div>
+</div>
+
+<script>
+(function() {
+    // ---------- 50个情感描述 (全部正向陈述) ----------
+    const questions = [
+        "我们经常进行深入的内心交流。",
+        "他/她总能让我感到被理解。",
+        "在一起时我们轻松又愉快。",
+        "他/她支持我人生中的重大决定。",
+        "我们可以毫无保留地分享梦想。",
+        "他/她尊重我的朋友和家人。",
+        "我们很少相互批评或指责。",
+        "他/她对我有完全的信任。",
+        "我们的核心价值观高度一致。",
+        "他/她会主动关心我的日常小事。",
+        "发生分歧时我们能妥善解决。",
+        "他/她愿意为了我做出适当妥协。",
+        "我们之间充满欢声笑语。",
+        "他/她记得对我们重要的日子。",
+        "我们经常向对方表达爱意。",
+        "他/她真心欣赏我的优点。",
+        "面对困难我们总能并肩作战。",
+        "他/她给我足够的个人空间。",
+        "我们拥有很多共同爱好。",
+        "他/她不断鼓励我追求目标。",
+        "我们几乎不冷战，有问题就沟通。",
+        "他/她愿意听取我不同的意见。",
+        "亲密关系让我们都很满足。",
+        "和他/她在一起我感到安全。",
+        "我们在一起从来不觉得无聊。",
+        "他/她对我家人非常友善。",
+        "我们常一起规划未来三年。",
+        "他/她犯错后会真诚承认。",
+        "我们尊重彼此的小缺点。",
+        "他/她从不对我撒谎。",
+        "我们之间有很深的默契。",
+        "他/她全力支持我的事业发展。",
+        "我们很享受纯粹的陪伴时光。",
+        "他/她会用心给我小惊喜。",
+        "我们几乎不为钱争吵。",
+        "他/她能理解我的情绪起伏。",
+        "家务或责任我们会共同分担。",
+        "他/她愿意为我调整一些小习惯。",
+        "在买房/育儿等重要事上意见一致。",
+        "他/她经常真诚地称赞我。",
+        "我们之间几乎没有秘密。",
+        "我需要的时候他/她总在身边。",
+        "我们对于家庭观念看法一致。",
+        "他/她相信我的判断力。",
+        "这段感情让我很有安全感。",
+        "他/她对我的爱好也充满兴趣。",
+        "我们吵架从不翻旧账。",
+        "他/她尊重我的信仰/价值观。",
+        "我们都觉得付出是相互的。",
+        "他/她是我最好的朋友之一。"
+    ];
+
+    // 确保正好50题 (如果不够补最后一个, 但上面已50)
+    // 显示数组长度, 若不足自动补齐 (防止手误)
+    while(questions.length < 50) {
+        questions.push("我们相互珍惜彼此。");
+    }
+    // 如果多了就截断 (刚好50)
+    const finalQuestions = questions.slice(0, 50);
+
+    // ---------- 渲染所有题目 ----------
+    const container = document.getElementById('questionsContainer');
+    let htmlStr = '';
+    finalQuestions.forEach((qText, index) => {
+        htmlStr += `
+            <div class="question-item" data-qidx="${index}">
+                <div class="question-left">
+                    <span class="q-num">${index+1}</span>
+                    <span class="q-text">${qText}</span>
+                </div>
+                <div class="options">
+                    <label>
+                        <input type="radio" name="q${index}" value="2"> 同意
+                    </label>
+                    <label>
+                        <input type="radio" name="q${index}" value="0"> 不同意
+                    </label>
+                </div>
+            </div>
+        `;
+    });
+    container.innerHTML = htmlStr;
+
+    // ---------- 获取元素 ----------
+    const submitBtn = document.getElementById('submitTest');
+    const resetBtn = document.getElementById('resetTest');
+    const scoreSpan = document.getElementById('scoreDisplay');
+    const verdictSpan = document.getElementById('verdictDisplay');
+
+    // ---------- 辅助函数：清空所有选中 ----------
+    function clearAllSelections() {
+        const allRadios = document.querySelectorAll('#questionsContainer input[type="radio"]');
+        allRadios.forEach(radio => radio.checked = false);
+        scoreSpan.textContent = '—';
+        verdictSpan.textContent = '等待评测';
+    }
+
+    // ---------- 重置按钮 ----------
+    resetBtn.addEventListener('click', function() {
+        clearAllSelections();
+    });
+
+    // ---------- 提交/计算得分 ----------
+    submitBtn.addEventListener('click', function() {
+        let totalScore = 0;
+        let allAnswered = true;
+        let missingIndex = -1;
+
+        // 遍历50道题
+        for (let i = 0; i < finalQuestions.length; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!selected) {
+                allAnswered = false;
+                missingIndex = i;
+                break;
+            }
+            totalScore += parseInt(selected.value, 10);
+        }
+
+        if (!allAnswered) {
+            alert(`第 ${missingIndex+1} 题还没回答哦～ 完成所有题目才能得到分数 💕`);
+            return;
+        }
+
+        // 显示分数
+        scoreSpan.textContent = totalScore;
+
+        // 根据分数段给出评语
+        let verdict = '';
+        if (totalScore >= 90) verdict = '💞 天作之合 · 灵魂伴侣';
+        else if (totalScore >= 80) verdict = '💖 非常恩爱 · 甜度爆表';
+        else if (totalScore >= 70) verdict = '💓 感情良好 · 继续升温';
+        else if (totalScore >= 60) verdict = '💗 有待加强 · 多点用心';
+        else if (totalScore >= 45) verdict = '🧡 出现裂痕 · 需要深度沟通';
+        else verdict = '💔 预警区域 · 重新审视关系';
+
+        verdictSpan.textContent = verdict;
+
+        // 可额外小动画 (简单滑动高亮)
+        window.scrollTo({
+            top: document.getElementById('resultArea').offsetTop - 20,
+            behavior: 'smooth'
+        });
+    });
+
+    // 可选：在页面加载完毕后没有任何默认选中，干净状态。
+    // 但如果用户误触重置，没问题。
+
+    // 附加：快速双击重置不会出错
+})();
+</script>
+
+<!-- 确保底部无额外内容，所有功能正常 -->
+</body>
+</html>
